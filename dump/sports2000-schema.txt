@@ -1,0 +1,108 @@
+# sports2000 schema summary
+
+Summary of `dump/sports2000.df` from ProjectGengar Step-16: 25 tables and 13 sequences.
+Per table: fields with data type, then indexes with their key fields and flags.
+The full `.df` (areas, formats, labels, validation) stays in the source project.
+
+## Benefits (7 fields)
+Fields: EmpNum (integer), HealthCare (character), LifeInsurance (integer), Pension401K (integer), StockPurchase (integer), MedicalSpending (integer), DependentCare (integer)
+Indexes: EmpNo(EmpNum) [unique primary]
+
+## BillTo (10 fields)
+Fields: CustNum (integer), BillToID (integer), Name (character), Address (character), Address2 (character), City (character), State (character), PostalCode (character), Contact (character), Phone (character)
+Indexes: custnumbillto(CustNum,BillToID) [unique primary]
+
+## Bin (5 fields)
+Fields: WarehouseNum (integer), Itemnum (integer), Qty (integer), BinNum (integer), BinName (character)
+Indexes: BinNum(BinNum) [unique primary]; ItemNum(Itemnum); WarehouseNumItemNum(WarehouseNum,Itemnum)
+
+## Customer (18 fields)
+Fields: CustNum (integer), Name (character), Address (character), Address2 (character), City (character), State (character), Country (character), Phone (character), Contact (character), SalesRep (character), Comments (character), CreditLimit (decimal), Balance (decimal), Terms (character), Discount (integer), PostalCode (character), Fax (character), EmailAddress (character)
+Indexes: CustNum(CustNum) [unique primary]; Comments(Comments); CountryPost(Country,PostalCode); Name(Name); SalesRep(SalesRep)
+
+## Department (2 fields)
+Fields: DeptCode (character), DeptName (character)
+Indexes: DeptCode(DeptCode) [unique primary]
+
+## Employee (16 fields)
+Fields: LastName (character), FirstName (character), Address (character), Address2 (character), City (character), State (character), PostalCode (character), DeptCode (character), Position (character), HomePhone (character), WorkPhone (character), VacationDaysLeft (integer), SickDaysLeft (integer), EmpNum (integer), StartDate (date), Birthdate (date)
+Indexes: EmpNo(EmpNum) [unique primary]; DeptCode(DeptCode); Name(LastName,FirstName) [unique]
+
+## Family (6 fields)
+Fields: RelativeName (character), Relation (character), Birthdate (date), BenefitDate (date), CoveredOnBenefits (logical), EmpNum (integer)
+Indexes: EmpNoRelativeName(EmpNum,RelativeName) [unique primary]
+
+## Feedback (8 fields)
+Fields: Contact (character), Company (character), EmailAddress (character), Phone (character), Fax (character), Comments (character), Department (character), Rating (integer)
+Indexes: Department(Department) [primary]; Comments(Comments); Company(Company); Contact(Contact); Rating(Rating)
+
+## InventoryTrans (10 fields)
+Fields: InvTransNum (integer), WarehouseNum (integer), BinNum (integer), Qty (integer), Itemnum (integer), TransDate (date), InvType (character), PONum (integer), Ordernum (integer), Transtime (character)
+Indexes: none
+
+## Invoice (8 fields)
+Fields: Invoicenum (integer), CustNum (integer), InvoiceDate (date), Amount (decimal), TotalPaid (decimal), Adjustment (decimal), OrderNum (integer), ShipCharge (decimal)
+Indexes: InvoiceNum(Invoicenum) [unique primary]; CustNum(CustNum); InvoiceDate(InvoiceDate); OrderNum(OrderNum)
+
+## Item (14 fields)
+Fields: Itemnum (integer), ItemName (character), CatPage (integer), Price (decimal), CatDescription (character), Onhand (integer), Allocated (integer), ReOrder (integer), OnOrder (integer), Category1 (character), Category2 (character), Special (character), Weight (decimal), Minqty (integer)
+Indexes: ItemNum(Itemnum) [unique primary]; CatDescription(CatDescription); Category2ItemName(Category2,ItemName); CategoryItemName(Category1,ItemName); ItemName(ItemName)
+
+## LocalDefault (9 fields)
+Fields: Country (character), Region1Label (character), Region2Label (character), PostalLabel (character), PostalFormat (character), TelFormat (character), DateFormat (character), CurrencySymbol (character), LocalDefNum (integer)
+Indexes: localdefnum(LocalDefNum) [unique primary]
+
+## Order (15 fields)
+Fields: Ordernum (integer), CustNum (integer), OrderDate (date), ShipDate (date), PromiseDate (date), Carrier (character), Instructions (character), PO (character), Terms (character), SalesRep (character), BillToID (integer), ShipToID (integer), OrderStatus (character), WarehouseNum (integer), Creditcard (character)
+Indexes: OrderNum(Ordernum) [unique primary]; CustOrder(CustNum,Ordernum) [unique]; OrderDate(OrderDate); OrderStatus(OrderStatus); SalesRep(SalesRep)
+
+## OrderLine (8 fields)
+Fields: Ordernum (integer), Linenum (integer), Itemnum (integer), Price (decimal), Qty (integer), Discount (integer), ExtendedPrice (decimal), OrderLineStatus (character)
+Indexes: orderline(Ordernum,Linenum) [unique primary]; itemnum(Itemnum); OrderLineStatus(OrderLineStatus)
+
+## POLine (8 fields)
+Fields: Linenum (integer), Itemnum (integer), Price (decimal), Qty (integer), Discount (integer), ExtendedPrice (decimal), PONum (integer), POLineStatus (character)
+Indexes: PONumLinenum(PONum,Linenum) [unique primary]
+
+## PurchaseOrder (5 fields)
+Fields: PONum (integer), DateEntered (date), SupplierIDNum (integer), ReceiveDate (date), POStatus (character)
+Indexes: PONum(PONum) [unique primary]
+
+## RefCall (6 fields)
+Fields: CallNum (character), CustNum (integer), CallDate (date), SalesRep (character), Parent (character), Txt (character)
+Indexes: CallNum(CallNum) [unique primary]; CustNum(CustNum,CallNum) [unique]; Sibling(Parent,CallNum) [unique]; Txt(Txt)
+
+## Salesrep (4 fields)
+Fields: RepName (character), Region (character), SalesRep (character), MonthQuota (integer)
+Indexes: SalesRep(SalesRep) [unique primary]
+
+## ShipTo (11 fields)
+Fields: CustNum (integer), ShipToID (integer), Contact (character), Address (character), Address2 (character), City (character), State (character), PostalCode (character), Phone (character), Comments (character), Name (character)
+Indexes: custnumshipto(CustNum,ShipToID) [unique primary]
+
+## State (3 fields)
+Fields: State (character), StateName (character), Region (character)
+Indexes: State(State) [unique primary]
+
+## Supplier (14 fields)
+Fields: SupplierIDNum (integer), Name (character), Address (character), Address2 (character), City (character), State (character), Country (character), Phone (character), Password (character), LoginDate (date), Comments (character), ShipAmount (integer), PostalCode (character), Discount (integer)
+Indexes: SupplierID(SupplierIDNum) [unique primary]
+
+## SupplierItemXref (2 fields)
+Fields: SupplierIDNum (integer), Itemnum (integer)
+Indexes: SupplieridItemNum(SupplierIDNum,Itemnum) [unique primary]; ItemNumSupplierID(Itemnum,SupplierIDNum) [unique]
+
+## TimeSheet (9 fields)
+Fields: EmpNum (integer), DayRecorded (date), TypeRecorded (character), AMTimeIn (character), AMTimeOut (character), PMTimeIn (character), PMTimeOut (character), RegularHours (decimal), OvertimeHours (decimal)
+Indexes: EmpNoDayRecorded(EmpNum,DayRecorded) [unique primary]
+
+## Vacation (3 fields)
+Fields: EmpNum (integer), StartDate (date), EndDate (date)
+Indexes: EmpNoStartDate(EmpNum,StartDate) [unique primary]
+
+## Warehouse (9 fields)
+Fields: WarehouseNum (integer), WarehouseName (character), Country (character), Address (character), Address2 (character), City (character), State (character), PostalCode (character), Phone (character)
+Indexes: warehousenum(WarehouseNum) [unique primary]; warehousename(WarehouseName)
+
+## Sequences
+NextCustNum, NextInvNum, NextOrdNum, NextItemNum, NextRefNum, NextVisitor, NextSupplNum, NextLocalDefNum, NextWareNum, NextBinNum, NextPONum, NextEmpNum, NextInvTransNum
